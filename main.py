@@ -6,23 +6,25 @@ from agent import agent
 load_dotenv()
 
 @traceable(name="Tax Agent Request")
-def ask_agent(query: str):
+def ask_agent(inputs):
+
+    query = inputs["question"]
 
     response = agent.invoke(
         {
             "messages": [
-                (
-                    "user",
-                    query
-                )
+                ("user", query)
             ]
         }
     )
 
-    return response["messages"][-1].content
+    return {
+        "answer":
+            response["messages"][-1].content
+    }
 
 
-while True:
+"""while True:
 
     query = input("\nYou: ")
 
@@ -31,4 +33,4 @@ while True:
 
     answer = ask_agent(query)
 
-    print("\nAgent:", answer)
+    print("\nAgent:", answer)"""

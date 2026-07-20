@@ -1,0 +1,10 @@
+[
+  {
+    "question": "calculate tax for income 12 lakhs and tax rate 8",
+    "expected_tool": "tax_pdf_search"
+  },
+  {
+    "question": "What deductions are available under section 80C?",
+    "expected_tool": "tax_calculator"
+  }
+]
